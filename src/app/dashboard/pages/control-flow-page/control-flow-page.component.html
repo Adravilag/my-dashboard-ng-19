@@ -1,0 +1,80 @@
+<h1 class="text-3xl mb-5">
+  <app-title [title]="'Control Flow'" withShadow />
+</h1>
+<section class="grid grid-cols-1 md:grid-cols-2 gap-3">
+  <!-- if -->
+  <div class="bg-white rounded shadow p-10">
+    <h2 class="text-2xl font-bold mb-5">if: {{ showContent() }}</h2>
+    <button
+      (click)="toggleContent()"
+      class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
+    >
+      Toggle Content
+    </button>
+
+    @if (showContent()) {
+    <p class="mt-5 text-gray-700">
+      This content is conditionally rendered based on the value of <code>showContent</code>. Click
+      the button to toggle its visibility.
+    </p>
+    } @else {
+    <p class="mt-5 text-gray-700">Content is hidden. Click the button to show it.</p>
+    }
+  </div>
+  <!-- switch -->
+  <div class="bg-white rounded shadow p-10">
+    <h2 class="text-2xl font-bold mb-5">switch: {{ grade() }}</h2>
+    <button
+      (click)="changeGrade()"
+      class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
+    >
+      Change Grade
+    </button>
+
+    @switch(grade()) { @case('A') {
+    <p class="mt-5 text-green-600 font-bold">Excellent! You got an A.</p>
+    } @case('B') {
+    <p class="mt-5 text-blue-600 font-bold">Good job! You got a B.</p>
+    } @case('C') {
+    <p class="mt-5 text-yellow-600 font-bold">You passed with a C.</p>
+    } @case('D') {
+    <p class="mt-5 text-orange-600 font-bold">You got a D. Better luck next time.</p>
+    } @case('F') {
+    <p class="mt-5 text-red-600 font-bold">Unfortunately, you failed with an F.</p>
+    } @default {
+    <p class="mt-5 text-gray-700">Unknown grade.</p>
+    } }
+  </div>
+  <!-- for -->
+  <div class="bg-white rounded shadow p-10">
+    <h2 class="text-2xl font-bold mb-5">for: {{ frameworks().length }}</h2>
+    <ul class="list-disc pl-5">
+      @for (framework of frameworks(); track framework; let i = $index, last = $last, even = $even,
+      odd = $odd, count = $count) {
+      <li
+        class="text-gray-700"
+        [class.font-bold]="even"
+        [class.text-blue-600]="odd"
+        [class.italic]="last"
+      >
+        {{ i + 1 }}/{{ count }} - {{ framework }}
+      </li>
+      } @empty {
+      <li class="text-gray-700">No frameworks available.</li>
+      }
+    </ul>
+    <!-- botón para eliminar frameworks y otro para añadir -->
+    <div class="mt-5 space-x-2">
+      <button
+        (click)="switchFrameworks()"
+        class="text-white px-4 py-2 rounded transition"
+        [class.bg-red-500]="isShowingFrameworks()"
+        [class.bg-green-500]="!isShowingFrameworks()"
+        [class.hover:bg-red-600]="isShowingFrameworks()"
+        [class.hover:bg-green-600]="!isShowingFrameworks()"
+      >
+        {{ isShowingFrameworks() ? 'Hide Framework' : 'Show Framework' }}
+      </button>
+    </div>
+  </div>
+</section>

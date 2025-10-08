@@ -1,0 +1,17 @@
+<app-title title="Users Page"></app-title>
+<ul>
+  @for (user of usersService.users(); track user.id) {
+  <li class="flex items-center my-2 cursor-pointer">
+    <img class="inline-block h-10 w-10 rounded-full" [src]="user.avatar" [alt]="user.first_name" />
+    <a
+      title="{{ user.first_name }} {{ user.last_name }}"
+      class="mx-5 hover:underline"
+      [routerLink]="['/dashboard/user', user.id]"
+    >
+      {{ user.first_name }} {{ user.last_name }}
+    </a>
+  </li>
+  } @empty {
+  <p class="text-gray-400">No hay usuarios</p>
+  }
+</ul>

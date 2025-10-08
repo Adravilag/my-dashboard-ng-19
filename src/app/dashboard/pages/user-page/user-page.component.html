@@ -1,0 +1,204 @@
+<app-title title="{{ titleLabel() }}"></app-title>
+
+@if (user()) {
+  <div class="max-w-4xl mx-auto p-6">
+    <!-- Tarjeta principal del usuario -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+      <!-- Header con gradiente -->
+      <div class="bg-gradient-to-r from-blue-500 to-purple-600 h-32 relative">
+        <div class="absolute inset-0 bg-black opacity-20"></div>
+        <!-- Avatar grande centrado -->
+        <div class="absolute -bottom-16 left-1/2 transform -translate-x-1/2">
+          <div class="relative">
+            <img 
+              class="w-32 h-32 rounded-full border-4 border-white shadow-xl object-cover"
+              [src]="user()?.avatar" 
+              [alt]="user()?.first_name + ' ' + user()?.last_name"
+            />
+            <!-- Indicador online -->
+            <div class="absolute bottom-2 right-2 w-6 h-6 bg-green-500 rounded-full border-2 border-white shadow-md"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contenido del perfil -->
+      <div class="pt-20 pb-8 px-8 text-center">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+          {{ user()?.first_name }} {{ user()?.last_name }}
+        </h1>
+        <p class="text-gray-600 mb-6 flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                  d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+          </svg>
+          {{ user()?.email }}
+        </p>
+        
+        <!-- Botones de acción -->
+        <div class="flex justify-center gap-4 mb-8">
+          <button class="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 flex items-center gap-2 shadow-md hover:shadow-lg">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            Enviar Mensaje
+          </button>
+          <button class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:border-gray-400 hover:bg-gray-50 transition-all duration-200 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            Seguir
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Información adicional -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Estadísticas -->
+      <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow duration-200">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-900">Estadísticas</h3>
+          <div class="p-2 bg-blue-100 rounded-lg">
+            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex justify-between items-center">
+            <span class="text-gray-600">Posts</span>
+            <span class="font-bold text-gray-900">{{ (user()?.id || 0) * 12 }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-600">Seguidores</span>
+            <span class="font-bold text-gray-900">{{ (user()?.id || 0) * 234 }}</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-gray-600">Siguiendo</span>
+            <span class="font-bold text-gray-900">{{ (user()?.id || 0) * 45 }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Información de contacto -->
+      <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow duration-200">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-900">Contacto</h3>
+          <div class="p-2 bg-green-100 rounded-lg">
+            <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-start gap-3">
+            <svg class="w-4 h-4 text-gray-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+            </svg>
+            <div>
+              <p class="text-sm text-gray-600">Email</p>
+              <p class="text-gray-900 break-words">{{ user()?.email }}</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <svg class="w-4 h-4 text-gray-400 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+            </svg>
+            <div>
+              <p class="text-sm text-gray-600">ID de Usuario</p>
+              <p class="text-gray-900">#{{ user()?.id }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad reciente -->
+      <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow duration-200">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-900">Actividad</h3>
+          <div class="p-2 bg-purple-100 rounded-lg">
+            <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+            <span class="text-sm text-gray-600">Conectado hace 2 horas</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+            <span class="text-sm text-gray-600">Última actividad: Hoy</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+            <span class="text-sm text-gray-600">Miembro desde 2023</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+} @else {
+  <!-- Estado de carga mejorado -->
+  <div class="max-w-4xl mx-auto p-6">
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      <!-- Skeleton del header -->
+      <div class="bg-gradient-to-r from-gray-200 to-gray-300 h-32 animate-pulse"></div>
+      
+      <!-- Skeleton del contenido -->
+      <div class="pt-20 pb-8 px-8 text-center">
+        <!-- Avatar skeleton -->
+        <div class="w-32 h-32 bg-gray-300 rounded-full mx-auto mb-6 animate-pulse -mt-16 border-4 border-white"></div>
+        
+        <!-- Nombre skeleton -->
+        <div class="h-8 bg-gray-300 rounded-md w-64 mx-auto mb-4 animate-pulse"></div>
+        
+        <!-- Email skeleton -->
+        <div class="h-4 bg-gray-200 rounded-md w-48 mx-auto mb-6 animate-pulse"></div>
+        
+        <!-- Botones skeleton -->
+        <div class="flex justify-center gap-4 mb-8">
+          <div class="h-12 bg-gray-300 rounded-lg w-32 animate-pulse"></div>
+          <div class="h-12 bg-gray-200 rounded-lg w-24 animate-pulse"></div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Cards skeleton -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <div class="h-6 bg-gray-300 rounded w-32 mb-4 animate-pulse"></div>
+        <div class="space-y-3">
+          <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+          <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+          <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <div class="h-6 bg-gray-300 rounded w-32 mb-4 animate-pulse"></div>
+        <div class="space-y-3">
+          <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+          <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <div class="h-6 bg-gray-300 rounded w-32 mb-4 animate-pulse"></div>
+        <div class="space-y-3">
+          <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+          <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+          <div class="h-4 bg-gray-200 rounded animate-pulse"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+}
